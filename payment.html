@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Order Confirmation - Elegance Jewelry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f9f7f4 0%, #e8dcc8 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #d4af37;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .success-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .success-header {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: #fff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .success-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .success-header p {
+            font-size: 16px;
+            color: #e8f8f5;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .info-value {
+            color: #2c2c2c;
+            text-align: right;
+        }
+
+        .order-id {
+            background: #f0e6d2;
+            padding: 15px;
+            border-left: 4px solid #d4af37;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .order-id-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .order-id-value {
+            font-size: 18px;
+            color: #2c2c2c;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .payment-details {
+            background: linear-gradient(135deg, #f9f7f4 0%, #e8dcc8 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method-box {
+            background: #fff;
+            padding: 20px;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .payment-method-title {
+            font-size: 16px;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .payment-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .payment-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-field label {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-field input {
+            background: #f9f7f4;
+            border: 1px solid #d4af37;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+        }
+
+        .payment-field input:focus {
+            outline: none;
+            background: #fff;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .order-summary {
+            background: #f9f7f4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d4af37;
+            border: none;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #2c2c2c;
+        }
+
+        .btn-primary:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: #2c2c2c;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: #2c2c2c;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: #fff;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 10px;
+        }
+
+        .shipping-notice {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(100, 180, 230, 0.1) 100%);
+            border-left: 4px solid #d4af37;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .shipping-notice strong {
+            color: #2c2c2c;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #d4af37;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .success-header {
+                padding: 30px 20px;
+            }
+
+            .success-header h1 {
+                font-size: 24px;
+            }
+
+            .success-icon {
+                font-size: 60px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .payment-info {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: auto;
+            }
+
+            .info-row {
+                flex-direction: column;
+            }
+
+            .info-value {
+                text-align: left;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">✨ Elegance</div>
+            <nav>
+                <a href="my file.html">← Back to Shop</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="success-container">
+            <div class="success-header">
+                <div class="success-icon">✅</div>
+                <h1>Payment Successful!</h1>
+                <p>Thank you for your purchase. Your order has been confirmed.</p>
+            </div>
+
+            <div class="content">
+                <!-- Order ID Section -->
+                <div class="section">
+                    <div class="order-id">
+                        <div class="order-id-label">Order Reference Number</div>
+                        <div class="order-id-value">ELG-2026-07499</div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="section">
+                    <h2 class="section-title">Order Details</h2>
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Diamond Ring</span>
+                            <span>₹2,07,499</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Gold Necklace</span>
+                            <span>₹1,57,799</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Emerald Earrings</span>
+                            <span>₹1,37,099</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>₹5,02,397</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (GST 18%)</span>
+                            <span>₹40,172</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping Charges</span>
+                            <span>FREE</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total Amount Paid</span>
+                            <span>₹5,42,569</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method Section -->
+                <div class="section">
+                    <h2 class="section-title">Payment Method</h2>
+                    <div class="payment-method-box">
+                        <div class="payment-method-title">💳 Credit Card</div>
+                        <div class="payment-info">
+                            <div class="payment-field">
+                                <label>Card Holder Name</label>
+                                <input type="text" value="JOHN SMITH" readonly>
+                            </div>
+                            <div class="payment-field">
+                                <label>Card Type</label>
+                                <input type="text" value="Visa Credit Card" readonly>
+                            </div>
+                            <div class="payment-field">
+                                <label>Card Number</label>
+                                <input type="text" value="**** **** **** 4567" readonly>
+                            </div>
+                            <div class="payment-field">
+                                <label>Expiry Date</label>
+                                <input type="text" value="12/28" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing & Shipping Address -->
+                <div class="section">
+                    <h2 class="section-title">Billing & Shipping Address</h2>
+                    <div class="payment-details">
+                        <div class="info-row">
+                            <span class="info-label">Full Name</span>
+                            <span class="info-value">John Smith</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email</span>
+                            <span class="info-value">john.smith@email.com</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Phone</span>
+                            <span class="info-value">+91 98765 43210</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Address</span>
+                            <span class="info-value">123 Premium Lane, Mumbai, Maharashtra 400001</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">City, State, Zip</span>
+                            <span class="info-value">Mumbai, Maharashtra 400001</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Country</span>
+                            <span class="info-value">India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Status -->
+                <div class="section">
+                    <h2 class="section-title">Shipping Status <span class="status-badge">In Progress</span></h2>
+                    <div class="shipping-notice">
+                        <strong>📦 Your order is being processed!</strong><br>
+                        Your jewelry items will be carefully packaged and shipped within 2-3 business days. You will receive a tracking number via email once your order ships.
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Estimated Delivery</span>
+                        <span class="info-value">5-7 Business Days</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Shipping Insurance</span>
+                        <span class="info-value">Included (Full Coverage)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Tracking Number</span>
+                        <span class="info-value">Will be provided via email</span>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="section">
+                    <h2 class="section-title">What's Next?</h2>
+                    <div class="shipping-notice">
+                        ✅ <strong>Confirmation email</strong> sent to john.smith@email.com<br>
+                        📧 <strong>Tracking details</strong> will be sent when order ships<br>
+                        💎 <strong>Authenticity certificate</strong> included with each piece<br>
+                        🎁 <strong>Elegant packaging</strong> ready for gifting<br>
+                        🛡️ <strong>Lifetime warranty</strong> included with all items
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="downloadInvoice()">📥 Download Invoice</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='my file.html'">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Elegance Jewelry. All rights reserved. | Luxury Jewelry Since 2010</p>
+        <p style="margin-top: 10px;">📧 info@elegancejewelry.com | 📞 1-800-JEWELRY | 📍 New York, USA</p>
+    </footer>
+
+    <script>
+        function downloadInvoice() {
+            alert('Invoice download initiated!\n\nYour invoice (PDF) will be downloaded.\n\nInvoice Details:\nOrder ID: ELG-2026-07499\nTotal: ₹5,42,569\nDate: ' + new Date().toLocaleDateString());
+        }
+
+        // Display confirmation message
+        window.addEventListener('load', function() {
+            console.log('Payment page loaded successfully');
+            console.log('Order ID: ELG-2026-07499');
+            console.log('Total Amount: ₹5,42,569');
+        });
+    </script>
+</body>
+</html>

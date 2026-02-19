@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Elegance Jewelry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f7f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #d4af37;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 40px;
+            color: #2c2c2c;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .checkout-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .products-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .products-section h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #2c2c2c;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            align-items: center;
+            background: #fafaf8;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f0e6d2 0%, #e8dcc8 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            flex-shrink: 0;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #2c2c2c;
+        }
+
+        .product-details p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .option-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .option-group label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .option-group select,
+        .option-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+        }
+
+        .option-group input:focus,
+        .option-group select:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .order-summary {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .summary-row.total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d4af37;
+            border: none;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #d4af37;
+            color: #2c2c2c;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .checkout-btn:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .payment-methods {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        .payment-methods h3 {
+            font-size: 14px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .payment-option label {
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .security-badge {
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid #d4af37;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-message p {
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #d4af37;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffd700;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #d4af37;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .product-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .options {
+                flex-direction: column;
+            }
+
+            .option-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">✨ Elegance</div>
+            <nav>
+                <a href="my file.html">← Back to Shop</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="my file.html" class="back-link">← Continue Shopping</a>
+        <h1>Shopping Cart & Checkout</h1>
+
+        <div class="checkout-wrapper">
+            <div class="products-section">
+                <h2>Selected Products</h2>
+                
+                <div class="product-item">
+                    <div class="product-image">💍</div>
+                    <div>
+                        <div class="product-details">
+                            <h3>Diamond Ring</h3>
+                            <p>Exquisite 18K gold engagement ring with certified diamonds</p>
+                            <div class="price">₹2,07,499</div>
+                        </div>
+                        <div class="options">
+                            <div class="option-group">
+                                <label>Ring Size</label>
+                                <select>
+                                    <option>Select Size</option>
+                                    <option>Size 5</option>
+                                    <option>Size 6</option>
+                                    <option>Size 7</option>
+                                    <option>Size 8</option>
+                                    <option>Size 9</option>
+                                    <option>Size 10</option>
+                                </select>
+                            </div>
+                            <div class="option-group">
+                                <label>Quantity</label>
+                                <input type="number" value="1" min="1">
+                            </div>
+                        </div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image">👑</div>
+                    <div>
+                        <div class="product-details">
+                            <h3>Gold Necklace</h3>
+                            <p>Elegant gold pendant necklace with gemstone accents</p>
+                            <div class="price">₹1,57,799</div>
+                        </div>
+                        <div class="options">
+                            <div class="option-group">
+                                <label>Metal Type</label>
+                                <select>
+                                    <option>14K Gold</option>
+                                    <option>18K Gold</option>
+                                    <option>Platinum</option>
+                                    <option>White Gold</option>
+                                </select>
+                            </div>
+                            <div class="option-group">
+                                <label>Quantity</label>
+                                <input type="number" value="1" min="1">
+                            </div>
+                        </div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image">💎</div>
+                    <div>
+                        <div class="product-details">
+                            <h3>Emerald Earrings</h3>
+                            <p>Stunning emerald drop earrings in platinum setting</p>
+                            <div class="price">₹1,37,099</div>
+                        </div>
+                        <div class="options">
+                            <div class="option-group">
+                                <label>Earring Style</label>
+                                <select>
+                                    <option>Drop</option>
+                                    <option>Studs</option>
+                                    <option>Chandelier</option>
+                                    <option>Hoop</option>
+                                </select>
+                            </div>
+                            <div class="option-group">
+                                <label>Quantity</label>
+                                <input type="number" value="1" min="1">
+                            </div>
+                        </div>
+                        <button class="remove-btn">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                
+                <div class="summary-row">
+                    <span>Diamond Ring</span>
+                    <span>₹2,07,499</span>
+                </div>
+                <div class="summary-row">
+                    <span>Gold Necklace</span>
+                    <span>₹1,57,799</span>
+                </div>
+                <div class="summary-row">
+                    <span>Emerald Earrings</span>
+                    <span>₹1,37,099</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹5,02,397</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping (Free)</span>
+                    <span>₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax</span>
+                    <span>₹40,172</span>
+                </div>
+
+                <div class="summary-row total">
+                    <span>TOTAL</span>
+                    <span>₹5,42,569</span>
+                </div>
+
+                <div class="payment-methods">
+                    <h3>Payment Method</h3>
+                    
+                    <div class="payment-option">
+                        <input type="radio" id="credit" name="payment" value="credit" checked>
+                        <label for="credit">💳 Credit Card (Visa, Mastercard, Amex)</label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" id="debit" name="payment" value="debit">
+                        <label for="debit">💳 Debit Card</label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" id="paypal" name="payment" value="paypal">
+                        <label for="paypal">🅿️ PayPal</label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" id="bank" name="payment" value="bank">
+                        <label for="bank">🏦 Bank Transfer</label>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" id="installment" name="payment" value="installment">
+                        <label for="installment">📅 Installment Plan (12 months)</label>
+                    </div>
+                </div>
+
+                <div class="security-badge">
+                    🔒 Your payment information is secure and encrypted. All transactions are protected by SSL technology.
+                </div>
+
+                <button class="checkout-btn" onclick="completeCheckout()">Complete Purchase</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Elegance Jewelry. All rights reserved. | Luxury Jewelry Since 2010</p>
+        <p style="margin-top: 10px;">📧 info@elegancejewelry.com | 📞 1-800-JEWELRY | 📍 New York, USA</p>
+    </footer>
+
+    <script>
+        function completeCheckout() {
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            console.log('Processing payment with: ' + paymentMethod);
+            // Redirect to payment confirmation page
+            window.location.href = 'payment.html';
+        }
+
+        // Update summary when quantity changes
+        document.querySelectorAll('.option-group input[type="number"]').forEach(input => {
+            input.addEventListener('change', function() {
+                console.log('Quantity updated to: ' + this.value);
+            });
+        });
+    </script>
+</body>
+</html>
